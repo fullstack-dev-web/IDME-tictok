@@ -1,0 +1,92 @@
+@model GamePlayViewModel
+@{
+    ViewData["Title"] = "Play";
+    var isGameOver = Model.Outcome != GameOutcome.InProgress;
+    var isWin = Model.Outcome is GameOutcome.XWins or GameOutcome.OWins;
+    var isDraw = Model.Outcome == GameOutcome.Draw;
+    var winnerMark = Model.Outcome == GameOutcome.XWins ? "X"
+                   : Model.Outcome == GameOutcome.OWins ? "O"
+                   : null;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/game-play.css" asp-append-version="true" />
+}
+
+<div class="row justify-content-center ttg-play">
+    <div class="col-lg-8">
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 ttg-toolbar">
+            <h1 class="h3 mb-0">Match</h1>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-light btn-sm" asp-action="Index" asp-controller="Game">Mode &amp; rules</a>
+                <form asp-action="Reset" asp-controller="Game" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Clear session</button>
+                </form>
+            </div>
+        </div>
+
+        @if (TempData["Message"] is string msg)
+        {
+            <div class="alert ttg-alert mb-3" role="alert">@msg</div>
+        }
+
+        @if (isWin && winnerMark is not null)
+        {
+            <div class="ttg-win-banner mb-3" aria-live="polite">
+                <span class="ttg-win-banner__title">Player @winnerMark wins!</span>
+                <span class="ttg-win-banner__sub">Three in a row</span>
+            </div>
+        }
+        else if (isDraw)
+        {
+            <p class="ttg-draw-note mb-3" role="status">It's a draw — the board is full with no winner.</p>
+        }
+
+        <p class="mb-4 ttg-status @(isGameOver ? "ttg-status--done" : "")">@Model.StatusMessage</p>
+
+        <div class="ttg-board-shell">
+            <div class="ttg-board @(Model.IsFirstLoad ? "" : "ttg-board--no-entrance")" role="grid" aria-label="Tic-tac-toe board">
+                @foreach (var cell in Model.Cells)
+                {
+                    <div class="ttg-cell-wrap @(Model.IsFirstLoad ? "" : "ttg-cell-wrap--instant")">
+                        @if (cell.CanClick)
+                        {
+                            <form asp-action="Move" asp-controller="Game" method="post" class="ttg-move-form">
+                                <button type="submit" name="cellIndex" value="@cell.Index"
+                                        class="ttg-cell ttg-cell--active"
+                                        aria-label="Play in cell @(cell.Index + 1)">
+                                </button>
+                            </form>
+                        }
+                        else if (cell.Symbol is { } mark)
+                        {
+                            var markClass = mark == 'X' ? "ttg-mark--x" : "ttg-mark--o";
+                            var animClass = cell.IsNewMove ? "ttg-mark--new" : "ttg-mark--existing";
+                            <div class="ttg-cell ttg-cell--filled @(cell.IsWinningCell ? "ttg-cell--win" : "")"
+                                 aria-label="Cell @(cell.Index + 1) contains @mark">
+                                <span class="ttg-mark @markClass @animClass">@mark</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="ttg-cell ttg-cell--blocked" aria-label="Cell @(cell.Index + 1) not playable"></div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (isGameOver)
+        {
+            <div class="mt-4 ttg-play-again">
+                <form asp-action="New" asp-controller="Game" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="mode" value="@((int)Model.Mode)" />
+                    <button type="submit" class="btn btn-primary">Play again (same mode)</button>
+                </form>
+            </div>
+        }
+    </div>
+</div>

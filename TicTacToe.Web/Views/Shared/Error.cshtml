@@ -1,0 +1,28 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="app-panel">
+    <div class="app-panel-card border-danger border-opacity-50">
+        <h1 class="text-danger">Something went wrong</h1>
+        <p class="mb-3">An error occurred while processing your request.</p>
+
+        @if (Model.ShowRequestId)
+        {
+            <p class="mb-0">
+                <strong>Request ID:</strong> <code class="text-light bg-dark px-2 py-1 rounded">@Model.RequestId</code>
+            </p>
+        }
+
+        <hr class="border-secondary my-4" />
+
+        <h2 class="h5">Development mode</h2>
+        <p class="small text-secondary mb-2">
+            In the Development environment, the app can show more detailed error information.
+        </p>
+        <p class="small text-secondary mb-0">
+            Do not enable Development in production. Set <code>ASPNETCORE_ENVIRONMENT</code> to <strong>Development</strong> only for local debugging.
+        </p>
+    </div>
+</div>

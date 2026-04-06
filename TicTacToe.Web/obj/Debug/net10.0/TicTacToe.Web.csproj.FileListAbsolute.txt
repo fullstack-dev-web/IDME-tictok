@@ -1,0 +1,6 @@
+D:\ASSESMENT\IDME\TicTacToe.Web\obj\Debug\net10.0\rpswa.dswa.cache.json
+D:\ASSESMENT\IDME\TicTacToe.Web\obj\Debug\net10.0\TicTacToe.Web.GeneratedMSBuildEditorConfig.editorconfig
+D:\ASSESMENT\IDME\TicTacToe.Web\obj\Debug\net10.0\TicTacToe.Web.AssemblyInfoInputs.cache
+D:\ASSESMENT\IDME\TicTacToe.Web\obj\Debug\net10.0\TicTacToe.Web.AssemblyInfo.cs
+D:\ASSESMENT\IDME\TicTacToe.Web\obj\Debug\net10.0\TicTacToe.Web.csproj.CoreCompileInputs.cache
+D:\ASSESMENT\IDME\TicTacToe.Web\obj\Debug\net10.0\TicTacToe.Web.MvcApplicationPartsAssemblyInfo.cache

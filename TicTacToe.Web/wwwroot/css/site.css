@@ -1,0 +1,303 @@
+/* Global theme & shared components */
+:root {
+  --app-bg0: #0f172a;
+  --app-bg1: #1e293b;
+  --app-surface: rgba(255, 255, 255, 0.06);
+  --app-surface-strong: rgba(255, 255, 255, 0.1);
+  --app-border: rgba(148, 163, 184, 0.25);
+  --app-text: #f1f5f9;
+  --app-muted: #94a3b8;
+  --app-accent: #38bdf8;
+  --app-accent2: #a78bfa;
+  --app-radius: 1rem;
+  --app-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.35);
+}
+
+html {
+  font-size: 15px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body.app-body {
+  margin-bottom: 0;
+  min-height: 100vh;
+  color: var(--app-text);
+  background-color: var(--app-bg0);
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(56, 189, 248, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(167, 139, 250, 0.16), transparent 50%),
+    linear-gradient(165deg, var(--app-bg0) 0%, var(--app-bg1) 45%, #0b1222 100%);
+  background-attachment: fixed;
+}
+
+.app-body .text-secondary {
+  color: var(--app-muted) !important;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow:
+    0 0 0 0.1rem rgba(15, 23, 42, 0.9),
+    0 0 0 0.28rem rgba(56, 189, 248, 0.45);
+}
+
+/* Nav */
+.app-navbar {
+  background: rgba(15, 23, 42, 0.72) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--app-border) !important;
+  box-shadow: 0 0.35rem 1.25rem rgba(0, 0, 0, 0.2);
+}
+
+.app-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, var(--app-accent), var(--app-accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.app-navbar .nav-link {
+  color: var(--app-muted) !important;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.75rem !important;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+  color: var(--app-text) !important;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Main & footer */
+.app-main {
+  padding-bottom: 4rem !important;
+}
+
+.app-footer {
+  position: relative;
+  margin-top: 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--app-border);
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+  color: var(--app-muted);
+  font-size: 0.9rem;
+}
+
+.app-footer a {
+  color: var(--app-accent);
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Home hero */
+.app-hero {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.app-hero-card {
+  padding: 2.5rem 2rem;
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+.app-hero h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-hero .lead {
+  color: var(--app-muted);
+}
+
+.app-hero .btn-primary {
+  padding: 0.65rem 1.75rem;
+  font-weight: 600;
+  border: none;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  box-shadow: 0 0.5rem 1.5rem rgba(14, 165, 233, 0.35);
+}
+
+.app-hero .btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+/* Content panel (Privacy, etc.) */
+.app-panel {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.app-panel-card {
+  padding: 2rem;
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+.app-panel h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.app-panel p {
+  color: var(--app-muted);
+  line-height: 1.65;
+}
+
+/* Game dashboard — mode cards */
+.game-dashboard {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.game-dashboard__intro {
+  color: var(--app-muted);
+  line-height: 1.65;
+}
+
+.game-dashboard__intro strong {
+  color: var(--app-text);
+}
+
+.game-dashboard .alert-info {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--app-text);
+}
+
+.mode-card-grid {
+  margin-top: 1.5rem;
+}
+
+.mode-card-form {
+  height: 100%;
+}
+
+.mode-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  min-height: 16rem;
+  padding: 1.75rem 1.5rem;
+  text-align: left;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: linear-gradient(155deg, var(--app-surface-strong), var(--app-surface));
+  color: var(--app-text);
+  box-shadow: var(--app-shadow);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.mode-card-btn:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 1.25rem 2.75rem rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(56, 189, 248, 0.2);
+}
+
+.mode-card-btn:focus-visible {
+  outline: 3px solid rgba(56, 189, 248, 0.55);
+  outline-offset: 3px;
+}
+
+.mode-card-btn__badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-accent);
+  margin-bottom: 0.75rem;
+}
+
+.mode-card-btn__icon {
+  font-size: 2.25rem;
+  line-height: 1;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.25));
+}
+
+.mode-card-btn__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.mode-card-btn__text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--app-muted);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.mode-card-btn__cta {
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--app-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mode-card-btn__cta::after {
+  content: "→";
+  transition: transform 0.2s ease;
+}
+
+.mode-card-btn:hover .mode-card-btn__cta::after {
+  transform: translateX(4px);
+}
+
+.mode-card-btn--accent-o .mode-card-btn__badge {
+  color: var(--app-accent2);
+}
+
+.mode-card-btn--accent-o:hover {
+  border-color: rgba(167, 139, 250, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mode-card-btn:hover {
+    transform: none;
+  }
+
+  .mode-card-btn:hover .mode-card-btn__cta::after {
+    transform: none;
+  }
+}

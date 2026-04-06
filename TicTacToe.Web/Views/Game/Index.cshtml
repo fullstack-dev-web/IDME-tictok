@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Game";
+}
+
+<div class="game-dashboard py-2">
+    <h1 class="mb-3 fw-bold">Choose a mode</h1>
+    <p class="game-dashboard__intro lead fs-6 mb-4">
+        Pick how you want to play. Two people can share this device, or you can challenge the built-in opponent.
+        Symbols are <strong>X</strong> and <strong>O</strong>; the first line of three wins.
+    </p>
+
+    @if (TempData["Message"] is string msg)
+    {
+        <div class="alert alert-info" role="alert">@msg</div>
+    }
+
+    <div class="row g-4 mode-card-grid">
+        <div class="col-md-6">
+            <form asp-action="New" asp-controller="Game" method="post" class="mode-card-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="mode" value="0" />
+                <button type="submit" class="mode-card-btn">
+                    <span class="mode-card-btn__badge">Hot-seat</span>
+                    <span class="mode-card-btn__icon" aria-hidden="true">👥</span>
+                    <span class="mode-card-btn__title">Two players</span>
+                    <span class="mode-card-btn__text">
+                        Pass the device between turns. Ideal for a quick match on one screen — no AI, just you and a friend.
+                    </span>
+                    <span class="mode-card-btn__cta">Start two-player game</span>
+                </button>
+            </form>
+        </div>
+        <div class="col-md-6">
+            <form asp-action="New" asp-controller="Game" method="post" class="mode-card-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="mode" value="1" />
+                <button type="submit" class="mode-card-btn mode-card-btn--accent-o">
+                    <span class="mode-card-btn__badge">Single player</span>
+                    <span class="mode-card-btn__icon" aria-hidden="true">🤖</span>
+                    <span class="mode-card-btn__title">Vs computer</span>
+                    <span class="mode-card-btn__text">
+                        You play <strong>X</strong> and move first. The computer plays <strong>O</strong> using a full lookahead strategy — expect a tough defense.
+                    </span>
+                    <span class="mode-card-btn__cta">Start vs computer</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
